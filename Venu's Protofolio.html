@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daravath Venu | Portfolio</title>
+
+  <style>
+    :root {
+      --white: #ffffff;
+      --navy: #17243a;
+      --blue: #1d4ed8;
+      --text: #475569;
+      --border: #e2e8f0;
+      --light: #eff6ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--white);
+      color: var(--navy);
+      line-height: 1.7;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px #00000008;
+    }
+
+    nav, .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    nav {
+      min-height: 68px;
+      justify-content: space-between;
+      padding: 12px 0;
+    }
+
+    .brand {
+      font-size: 23px;
+      font-weight: 750;
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .brand span, .eyebrow {
+      color: var(--blue);
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    a:hover {
+      color: var(--blue);
+    }
+
+    section {
+      padding: 45px 0;
+      scroll-margin-top: 90px;
+    }
+
+    .hero {
+      min-height: 65vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .profile-photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--blue);
+      box-shadow: 0 8px 25px #00000015;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 62px);
+      line-height: 1.15;
+      margin: 14px 0;
+    }
+
+    h2 {
+      font-size: clamp(26px, 4vw, 34px);
+      margin-bottom: 18px;
+    }
+
+    h3, h4 {
+      margin-bottom: 10px;
+    }
+
+    p, li {
+      color: var(--text);
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 650px;
+    }
+
+    .card, .project-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 8px 25px #0f172a0a;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .project-card ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    .skills, .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .actions {
+      justify-content: center;
+      margin-top: 22px;
+    }
+
+    .tag {
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: var(--light);
+      border: 1px solid #dbeafe;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 8px;
+      border: 1px solid var(--blue);
+      background: var(--blue);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .button.secondary {
+      background: white;
+      color: var(--blue);
+    }
+
+    .button:hover {
+      opacity: 0.85;
+    }
+
+    .contact a:not(.button) {
+      color: var(--blue);
+      text-decoration: underline;
+      overflow-wrap: anywhere;
+    }
+
+    .education-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 0;
+      margin-top: 30px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    @media (max-width: 700px) {
+      nav, .nav-links {
+        justify-content: center;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      section {
+        padding: 28px 0;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card, .project-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav class="container">
+      <a class="brand" href="#home">Portfolio<span>.</span></a>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Profile photo and introduction -->
+    <section id="home" class="hero">
+      <img
+        src="mine.jpeg"
+        alt="Profile photo"
+        class="profile-photo"
+      >
+
+      <p class="eyebrow">Professional Portfolio</p>
+      <h1>Daravath Venu</h1>
+      <h3>Computer Science & Engineering Student</h3>
+
+      <p>
+        Aspiring software developer interested in web development,
+        programming, and building practical technology solutions.
+      </p>
+
+      <div class="actions">
+        <a class="button" href="#projects">Explore Projects</a>
+        <a class="button secondary" href="#contact">Contact Me</a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <p class="eyebrow">01 / Profile</p>
+      <h2>About Me</h2>
+
+      <div class="card">
+        <p>
+          I am a motivated B.Tech Computer Science and Engineering
+          student with knowledge of Java, Python, C, data structures,
+          database management, and web development.
+        </p>
+
+        <p>
+          I am interested in gaining practical experience through
+          internships, collaborative development, and real-world
+          projects while continuously improving my technical skills.
+        </p>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <p class="eyebrow">02 / Expertise</p>
+      <h2>Technical Skills</h2>
+
+      <div class="card skills">
+        <span class="tag">Java</span>
+        <span class="tag">Python</span>
+        <span class="tag">C</span>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">SQL</span>
+        <span class="tag">DBMS</span>
+        <span class="tag">Data Structures</span>
+        <span class="tag">Git & GitHub</span>
+        <span class="tag">VS Code</span>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <p class="eyebrow">03 / Portfolio</p>
+      <h2>My Projects</h2>
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <h3>Echo Vision</h3>
+          <h4>AI-Powered Educational Assistant</h4>
+          <ul>
+            <li>Built an AI lecture assistant for real-time transcription.</li>
+            <li>Integrated Gemini AI for content analysis and visual generation.</li>
+          </ul>
+          <p><strong>Technologies:</strong> FastAPI, Deepgram, Gemini AI</p>
+        </div>
+
+        <div class="project-card">
+          <h3>VisionX AgriAI</h3>
+          <h4>AI-Powered Smart Agriculture Platform</h4>
+          <ul>
+            <li>Developed a smart agriculture platform using Flask.</li>
+            <li>Implemented crop disease detection, farming assistance, and crop recommendation.</li>
+            <li>Built a marketplace with authentication and order management.</li>
+          </ul>
+          <p><strong>Technologies:</strong> Python, Flask, SQLite, AI/ML</p>
+        </div>
+
+        <div class="project-card">
+          <h3>Expense Tracker</h3>
+          <h4>Web-Based Finance Management</h4>
+          <ul>
+            <li>Built an expense tracker to manage income, expenses, and balance.</li>
+            <li>Implemented transaction history using local storage.</li>
+          </ul>
+          <p><strong>Technologies:</strong> HTML, CSS, JavaScript</p>
+        </div>
+
+        <div class="project-card">
+          <h3>Bank Management System</h3>
+          <h4>Java Application</h4>
+          <ul>
+            <li>Developed a program to manage customer accounts and transactions.</li>
+            <li>Implemented deposit, withdrawal, and balance check features.</li>
+          </ul>
+          <p><strong>Technologies:</strong> Java, OOP</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <p class="eyebrow">04 / Academic Background</p>
+      <h2>Education</h2>
+
+      <div class="card education-row">
+        <div>
+          <h3>B.Tech – Computer Science & Engineering</h3>
+        <p><strong>CGPA:</strong> 6.53</p>
+        </div>
+        <span class="tag">CSE</span>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications">
+      <p class="eyebrow">05 / Achievements</p>
+      <h2>Certifications & Achievements</h2>
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <h3>Full Stack Web Development</h3>
+          <h4>Averixis Solutions Pvt. Ltd.</h4>
+          <p>Internship Certificate | September 2026</p>
+          <p>Completed a full stack web development internship.</p>
+        </div>
+
+        <div class="project-card">
+          <h3>Full Stack Web Development</h3>
+          <h4>Averixis Solutions Pvt. Ltd.</h4>
+          <p>Training Certificate | July–August 2026</p>
+          <p>Completed the Full Stack Web Development training program.</p>
+        </div>
+
+        <div class="project-card">
+          <h3>TCS iON Career Edge</h3>
+          <h4>Tata Consultancy Services</h4>
+          <p>Young Professional | August 2026</p>
+          <p>Completed training in communication, workplace, interview, and IT skills.</p>
+        </div>
+
+        <div class="project-card">
+          <h3>Gen AI 101</h3>
+          <h4>IT-ITeS SSC Nasscom</h4>
+          <p>Certificate of Completion | July 2026</p>
+          <p>Completed foundational generative AI training.</p>
+        </div>
+
+        <div class="project-card">
+          <h3>Bharat Academix CodeQuest</h3>
+          <h4>Prototype Development</h4>
+          <p>Certificate of Participation</p>
+          <p>Participated in prototype development as part of Team V VisionX.</p>
+        </div>
+
+        <div class="project-card">
+          <h3>Bharat Academix CodeQuest</h3>
+          <h4>Idea Submission</h4>
+          <p>Certificate of Participation</p>
+          <p>Participated in the idea submission phase as part of Team V VisionX.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <p class="eyebrow">06 / Get in Touch</p>
+      <h2>Contact Me</h2>
+
+      <div class="card contact">
+        <p>
+          I am open to internship opportunities, project collaboration,
+          and professional networking.
+        </p>
+
+        <p>
+          <strong>Email:</strong>
+          <a href="mailto:dharavathvenu752@gmail.com">
+            dharavathvenu752@gmail.com
+          </a>
+        </p>
+
+        <p>
+          <strong>LinkedIn:</strong>
+          <a href="https://www.linkedin.com/in/daravathvenu2005"
+             target="_blank" rel="noopener noreferrer">
+            View my LinkedIn profile
+          </a>
+        </p>
+
+        <p>
+          <strong>GitHub:</strong>
+          <a href="https://github.com/dharavathvenu99"
+             target="_blank" rel="noopener noreferrer">
+            View my GitHub profile
+          </a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © <span id="year"></span> Daravath Venu | Portfolio
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
